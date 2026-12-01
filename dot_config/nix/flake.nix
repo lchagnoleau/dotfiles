@@ -14,9 +14,13 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     nixgl.url = "github:nix-community/nixGL";
     nixgl.inputs.nixpkgs.follows = "nixpkgs";
+
+    # NixOS (headless VMs)
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-darwin, nix-homebrew, home-manager, nixgl, ... }:
+  outputs = inputs@{ self, nixpkgs, nix-darwin, nix-homebrew, home-manager, nixgl, disko, ... }:
   let
     host = import ./host.nix;
     nixpkgsConfig = {
@@ -44,6 +48,20 @@
       extraSpecialArgs = { inherit host; };
       modules = [
         ./linux.nix
+      ];
+    };
+
+    # Headless NixOS dev VM on TrueNAS. Defined statically (not from host.nix)
+    # so it can be installed straight from the repo, before chezmoi has run.
+    nixosConfigurations.devbox = nixpkgs.lib.nixosSystem {
+      modules = [
+        {
+          nixpkgs.hostPlatform = "x86_64-linux";
+          nixpkgs.config = nixpkgsConfig;
+          system.configurationRevision = self.rev or self.dirtyRev or null;
+        }
+        disko.nixosModules.disko
+        ./nixos/devbox.nix
       ];
     };
   };

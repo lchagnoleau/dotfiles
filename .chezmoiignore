@@ -5,6 +5,12 @@ README.md
 .config/systemd
 {{ end }}
 
+{{ if get . "headless" }}
+.config/kanata
+.config/systemd
+.config/ghostty
+{{ end }}
+
 {{ if not .isWork }}
 wp/work
 {{ end }}

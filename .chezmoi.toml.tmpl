@@ -6,10 +6,12 @@ encryption = "age"
     command = ".local/share/chezmoi/.bootstrap-key.sh"
 
 {{ $isWork := promptBoolOnce . "isWork" "Is this a work machine" }}
+{{ $headless := promptBoolOnce . "headless" "Is this a headless machine (no desktop, reached over SSH)" }}
 {{ $theme := promptChoiceOnce . "theme" "Color theme" (list "tokyonight" "carbonfox") }}
 
 [data]
     isWork = {{ $isWork }}
+    headless = {{ $headless }}
     theme = {{ $theme | quote }}
 {{ if $isWork }}
     email_pro = {{ promptStringOnce . "email_pro" "Work email address" | quote }}

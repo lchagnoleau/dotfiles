@@ -10,5 +10,11 @@ nix flake update --flake "$flake"
 case "$(uname -s)" in
   # The lock was just updated as the user; never let root rewrite (and own) it
   Darwin) sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake "$flake#$host" --no-update-lock-file ;;
-  Linux)  nix run home-manager/master -- switch --flake "$flake#$host" --impure ;;
+  Linux)
+    if [ -e /etc/NIXOS ]; then
+      sudo nixos-rebuild switch --flake "$flake#$host" --no-update-lock-file
+    else
+      nix run home-manager/master -- switch --flake "$flake#$host" --impure
+    fi
+    ;;
 esac
