@@ -6,6 +6,10 @@ export FNOX_SHELL_OUTPUT=none
 export DOTFILES_THEME={{ .theme }}
 {{- if not (get . "headless") }}
 export SSH_AUTH_SOCK={{ .chezmoi.homeDir }}/.bitwarden-ssh-agent.sock
+{{- else }}
+# Non-interactive SSH commands (e.g. `herdr --remote` from the Mac) never run
+# `mise activate`, so expose mise tools and ~/.local/bin to them too.
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 {{- end }}
 {{- if .isWork }}
 export SVD_FOLDER="$HOME/wp/work/cmsis-svd/data/"

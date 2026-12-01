@@ -3,5 +3,4 @@ mattmc3/ez-compinit
 zsh-users/zsh-autosuggestions
 zsh-users/zsh-syntax-highlighting
 MichaelAquilina/zsh-you-should-use
-ohmyzsh/ohmyzsh path:plugins/tmux
 z-shell/zsh-eza

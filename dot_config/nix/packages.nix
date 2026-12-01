@@ -24,7 +24,6 @@ pkgs: [
   pkgs.pay-respects
   pkgs.mise
   pkgs.age
-  pkgs.tmux
   pkgs.git
   pkgs.git-lfs
   pkgs.delta

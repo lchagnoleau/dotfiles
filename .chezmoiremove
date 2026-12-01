@@ -1,0 +1,3 @@
+# Targets removed from every machine on `chezmoi apply` (no longer managed).
+.tmux.conf
+.tmux

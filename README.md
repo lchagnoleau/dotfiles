@@ -55,7 +55,7 @@ Afterwards `nix-switch` runs `nixos-rebuild switch` for the whole system.
 ## Upgrade everything
 
 Everything tracks the latest versions. To pull the dotfiles and upgrade Nix
-packages, Homebrew, mise tools, zsh plugins and tmux plugins:
+packages, Homebrew, mise tools and zsh plugins:
 
 ```bash
 dotup

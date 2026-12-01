@@ -54,8 +54,7 @@ dotup() {
   chezmoi update --refresh-externals &&
   nix-switch &&
   mise upgrade &&
-  antidote update --bundles &&
-  ~/.tmux/plugins/tpm/bin/update_plugins all
+  antidote update --bundles
 }
 
 # ── FZF ───────────────────────────────────────────────────────────────────────
