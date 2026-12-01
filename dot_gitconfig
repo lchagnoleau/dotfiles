@@ -89,3 +89,7 @@
   clean = git-lfs clean -- %f
   smudge = git-lfs smudge -- %f
   process = git-lfs filter-process
+# Per-machine overrides (e.g. a local signing key), not managed by chezmoi.
+# Must stay last so it wins; ignored when the file does not exist.
+[include]
+  path = ~/.gitconfig.local
