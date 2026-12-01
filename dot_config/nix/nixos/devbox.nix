@@ -82,7 +82,12 @@ in
     defaultNetwork.settings.dns_enabled = true;
   };
 
-  environment.systemPackages = [ pkgs.git pkgs.chezmoi pkgs.vim ];
+  environment.systemPackages = [
+    pkgs.git
+    pkgs.chezmoi
+    pkgs.vim
+    pkgs.gcc
+  ];
 
   # Release the first install was made with; do not change afterwards.
   system.stateVersion = "26.11";
