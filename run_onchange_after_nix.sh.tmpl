@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Re-run when any Nix file changes:
-{{- range (glob (joinPath .chezmoi.sourceDir "dot_config/nix/*")) }}
-# {{ base . }}: {{ include . | sha256sum }}
+{{- $nixDir := joinPath .chezmoi.sourceDir "dot_config/nix" }}
+{{- range (glob (joinPath $nixDir "**")) }}
+{{- if not (stat .).isDir }}
+# {{ trimPrefix (printf "%s/" $nixDir) . }}: {{ include . | sha256sum }}
+{{- end }}
 {{- end }}
 
 exec "$HOME/.local/bin/nix-switch"
