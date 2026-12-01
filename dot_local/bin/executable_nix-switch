@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Update all flake inputs to their latest version and switch to the new configuration.
 set -euo pipefail
 

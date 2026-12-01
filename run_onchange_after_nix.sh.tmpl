@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Re-run when any Nix file changes:
 {{- range (glob (joinPath .chezmoi.sourceDir "dot_config/nix/*")) }}
 # {{ base . }}: {{ include . | sha256sum }}
